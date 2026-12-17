@@ -1,0 +1,5 @@
+{
+  "template": "https://tiles.openfreemap.org/planet/20261122_124456_pt/{z}/{x}/{y}.pbf",
+  "fetchedAt": "2026-12-15T01:12:43.530Z",
+  "attribution": "© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors"
+}

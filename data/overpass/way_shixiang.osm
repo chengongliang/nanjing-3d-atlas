@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (536586 spike-06.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="2559698841" visible="true" version="3" changeset="153725155" timestamp="2024-07-09T01:18:44Z" user="flintthuang" uid="580978" lat="32.0494510" lon="118.8377027"/>
+ <node id="2559698842" visible="true" version="2" changeset="92575826" timestamp="2020-10-16T10:15:57Z" user="Hervé TUC" uid="922338" lat="32.0498184" lon="118.8367376"/>
+ <node id="2559698844" visible="true" version="2" changeset="92575826" timestamp="2020-10-16T10:15:57Z" user="Hervé TUC" uid="922338" lat="32.0501935" lon="118.8358363"/>
+ <node id="2559698846" visible="true" version="1" changeset="19208793" timestamp="2013-12-01T12:15:36Z" user="gerg1" uid="697073" lat="32.0507463" lon="118.8339096"/>
+ <node id="2559698850" visible="true" version="1" changeset="19208793" timestamp="2013-12-01T12:15:37Z" user="gerg1" uid="697073" lat="32.0515679" lon="118.8314218"/>
+ <node id="8012880936" visible="true" version="1" changeset="92575826" timestamp="2020-10-16T10:15:46Z" user="Hervé TUC" uid="922338" lat="32.0504049" lon="118.8351497"/>
+ <node id="8012880937" visible="true" version="1" changeset="92575826" timestamp="2020-10-16T10:15:46Z" user="Hervé TUC" uid="922338" lat="32.0500230" lon="118.8362709"/>
+ <node id="8012880938" visible="true" version="1" changeset="92575826" timestamp="2020-10-16T10:15:46Z" user="Hervé TUC" uid="922338" lat="32.0495342" lon="118.8373303"/>
+ <node id="8012880943" visible="true" version="1" changeset="92575826" timestamp="2020-10-16T10:15:46Z" user="Hervé TUC" uid="922338" lat="32.0506826" lon="118.8341413"/>
+ <node id="8012880945" visible="true" version="1" changeset="92575826" timestamp="2020-10-16T10:15:46Z" user="Hervé TUC" uid="922338" lat="32.0514327" lon="118.8315789"/>
+ <node id="8012880965" visible="true" version="1" changeset="92575826" timestamp="2020-10-16T10:15:46Z" user="Hervé TUC" uid="922338" lat="32.0508813" lon="118.8334372"/>
+ <node id="12042687721" visible="true" version="1" changeset="153725155" timestamp="2024-07-09T01:18:44Z" user="flintthuang" uid="580978" lat="32.0494628" lon="118.8376640">
+  <tag k="barrier" v="turnstile"/>
+  <tag k="description" v="Ming Tombs entrance"/>
+  <tag k="entrance" v="entrance"/>
+  <tag k="name" v="明孝陵5号门"/>
+  <tag k="name:en" v="Entrance No. 5"/>
+  <tag k="name:zh-Hans" v="明孝陵5号门"/>
+ </node>
+ <way id="249355082" visible="true" version="5" changeset="157024855" timestamp="2024-09-24T07:16:26Z" user="lmsh7" uid="21990000">
+  <nd ref="2559698841"/>
+  <nd ref="12042687721"/>
+  <nd ref="8012880938"/>
+  <nd ref="2559698842"/>
+  <nd ref="8012880937"/>
+  <nd ref="2559698844"/>
+  <nd ref="8012880936"/>
+  <nd ref="8012880943"/>
+  <nd ref="2559698846"/>
+  <nd ref="8012880965"/>
+  <nd ref="8012880945"/>
+  <nd ref="2559698850"/>
+  <tag k="highway" v="footway"/>
+  <tag k="name" v="石象路"/>
+  <tag k="source" v="bing"/>
+ </way>
+</osm>

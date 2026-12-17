@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (609581 spike-06.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="7066751781" visible="true" version="1" changeset="78583468" timestamp="2019-12-18T15:20:35Z" user="Metrohsrtheedit" uid="7030314" lat="32.1193559" lon="118.7308332"/>
+ <node id="7066751782" visible="true" version="1" changeset="78583468" timestamp="2019-12-18T15:20:35Z" user="Metrohsrtheedit" uid="7030314" lat="32.1116773" lon="118.7460963"/>
+ <node id="7066751783" visible="true" version="1" changeset="78583468" timestamp="2019-12-18T15:20:35Z" user="Metrohsrtheedit" uid="7030314" lat="32.1118658" lon="118.7462318"/>
+ <node id="7066751784" visible="true" version="1" changeset="78583468" timestamp="2019-12-18T15:20:35Z" user="Metrohsrtheedit" uid="7030314" lat="32.1195285" lon="118.7309673"/>
+ <way id="756599299" visible="true" version="4" changeset="171350279" timestamp="2025-09-02T09:03:51Z" user="meongseolin" uid="18160068">
+  <nd ref="7066751784"/>
+  <nd ref="7066751783"/>
+  <nd ref="7066751782"/>
+  <nd ref="7066751781"/>
+  <nd ref="7066751784"/>
+  <tag k="layer" v="1"/>
+  <tag k="man_made" v="bridge"/>
+  <tag k="name" v="南京长江大桥"/>
+  <tag k="name:en" v="Nanjing Yangtze River Bridge"/>
+  <tag k="name:zh" v="南京长江大桥"/>
+  <tag k="wikidata" v="Q3082765"/>
+  <tag k="wikipedia" v="zh:南京长江大桥"/>
+ </way>
+</osm>

@@ -1,0 +1,22 @@
+{
+  "source": "AWS Terrain Tiles (Mapzen Terrarium), zoom 13",
+  "generatedAt": "2026-12-15T01:23:31.528Z",
+  "cols": 600,
+  "rows": 515,
+  "bounds": {
+    "minX": -23173.195038881957,
+    "maxX": 22446.959050548772,
+    "minZ": -20213.045294710577,
+    "maxZ": 18919.538206484965
+  },
+  "baseElevation": 12,
+  "minHeight": 0,
+  "maxHeight": 422.5465826356426,
+  "maxAt": [
+    "118.8413",
+    "32.0723",
+    "434.5"
+  ],
+  "averageRawElevation": 26.13,
+  "bytes": 1236040
+}

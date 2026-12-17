@@ -1,0 +1,33 @@
+{
+  "stats": {
+    "tiles": 418,
+    "buildingOsm": 69211,
+    "buildingOsmSkippedZone": 855,
+    "buildingOsmSkippedWall": 99,
+    "buildingOsmSkippedSmall": 631,
+    "buildingInfillSkippedWall": 36,
+    "roads": 46891,
+    "waterPolys": 3782,
+    "waterLines": 1962,
+    "waterSkippedLandmark": 11,
+    "naturePolys": 5962,
+    "namedRoutes": 9,
+    "buildingInfill": 18583,
+    "buildingTotal": 87794,
+    "infillMs": 2194,
+    "landuseCandidates": 5688
+  },
+  "infillCounts": {
+    "residential": 12841,
+    "school": 1165,
+    "industrial": 2039,
+    "kindergarten": 77,
+    "commercial": 1358,
+    "college": 415,
+    "hospital": 180,
+    "university": 310,
+    "retail": 187,
+    "education": 11
+  },
+  "generatedAt": "2026-12-16T11:58:10.300Z"
+}

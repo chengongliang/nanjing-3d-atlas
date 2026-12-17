@@ -1,0 +1,16 @@
+{
+  "zoom": 14,
+  "range": {
+    "x0": 13588,
+    "x1": 13609,
+    "y0": 6642,
+    "y1": 6660,
+    "count": 418
+  },
+  "completed": 418,
+  "skipped": 0,
+  "empty": 0,
+  "failed": 0,
+  "downloadedBytes": 7335508,
+  "finishedAt": "2026-12-15T01:12:48.430Z"
+}

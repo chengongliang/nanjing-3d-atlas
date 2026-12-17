@@ -1,0 +1,10 @@
+node_modules
+dist
+data/tiles
+data/dem
+data/osm-chunks
+data/*.log
+data/*.pid
+*.local
+.DS_Store
+docs/screenshots/archive/

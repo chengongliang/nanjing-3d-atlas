@@ -1,0 +1,97 @@
+{
+  "name": "金陵 · 南京 3D 城市舆图",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-16T11:58:10.300Z",
+  "bbox": {
+    "west": 118.564453125,
+    "east": 119.0478515625,
+    "north": 32.21280106801518,
+    "south": 31.85889704445453,
+    "x0": 13588,
+    "x1": 13609,
+    "y0": 6642,
+    "y1": 6660,
+    "count": 418
+  },
+  "center": {
+    "lon": 118.81,
+    "lat": 32.03
+  },
+  "worldBounds": {
+    "minX": -23173.195038881957,
+    "maxX": 22446.959050548772,
+    "minZ": -20213.045294710577,
+    "maxZ": 18919.538206484965
+  },
+  "tileZoom": 14,
+  "terrain": {
+    "cols": 600,
+    "rows": 515,
+    "baseElevation": 12
+  },
+  "buildingPalette": [
+    "#ddd7c9",
+    "#d4cdbd",
+    "#c9c0ad",
+    "#e5e0d5",
+    "#c1b8a7",
+    "#cfc4b1",
+    "#d9c9b3",
+    "#c7b59c",
+    "#bfae95",
+    "#e7dfd0",
+    "#b9ad9a",
+    "#d7d0c4",
+    "#9fb1be",
+    "#8ea5b5",
+    "#7f99ad",
+    "#748fa5",
+    "#aab9c3",
+    "#c1cdd4",
+    "#8892a0",
+    "#7a8999",
+    "#6f8394",
+    "#8f9da9",
+    "#b3bcc3",
+    "#65798a",
+    "#a9aaa5",
+    "#9b9c97",
+    "#b6b5ae",
+    "#c4c2bb",
+    "#8f908c",
+    "#adaba3"
+  ],
+  "counts": {
+    "buildings": 87794,
+    "osmBuildings": 69211,
+    "infillBuildings": 18583,
+    "roads": 46891,
+    "roadLabels": 2226,
+    "waterPolygons": 3782,
+    "waterLines": 1962,
+    "naturePolygons": 5962,
+    "pois": 1390,
+    "waters": 166,
+    "places": 356,
+    "peaks": 18
+  },
+  "files": {
+    "buildings": "data/buildings.bin",
+    "roads": "data/roads.json",
+    "water": "data/water.json",
+    "nature": "data/nature.json",
+    "labels": "data/labels.json",
+    "routes": "data/routes.json",
+    "terrain": "data/terrain.bin"
+  },
+  "sources": [
+    "© OpenMapTiles © OpenFreeMap vector tiles (OpenStreetMap contributors, ODbL)",
+    "© OpenStreetMap contributors (city wall & landmark geometries, ODbL)",
+    "AWS Terrain Tiles / Mapzen Terrarium (elevation)"
+  ],
+  "notes": [
+    "Real building footprints and heights come from OpenStreetMap via OpenFreeMap at zoom 14.",
+    "Low/mid-rise infill is procedurally generated inside OSM land-use polygons where OSM building coverage is sparse; it is illustrative urban fabric, not surveyed geometry.",
+    "Landmark compounds are hand-built 3D models positioned at surveyed coordinates."
+  ]
+}

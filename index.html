@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101513" />
+    <title>金陵 · 南京 3D 城市舆图</title>
+    <meta name="description" content="金陵三维舆图：基于 OpenStreetMap 真实地理数据、DEM 地形与程序化地标模型的南京 3D 城市漫游。" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="南京三维城市场景，可拖拽旋转、滚轮缩放"></canvas>
+      <canvas id="mapLabels" aria-hidden="true"></canvas>
+      <div id="labelLayer" class="label-layer" aria-label="地标标注"></div>
+      <div id="vignette" class="vignette" aria-hidden="true"></div>
+
+      <header id="topbar" class="topbar">
+        <button class="brand" id="btnHome" aria-label="回到南京全景">
+          <span class="brand-seal" aria-hidden="true"><i>金</i><i>陵</i></span>
+          <span class="brand-text">
+            <strong>南京 · 三维城市舆图</strong>
+            <small>NANJING&nbsp;&nbsp;3D&nbsp;&nbsp;ATLAS</small>
+          </span>
+        </button>
+        <div class="search-wrap" role="search">
+          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 5 5"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索地标、道路、湖泊…" autocomplete="off" spellcheck="false" aria-label="搜索地点" aria-controls="searchResults" aria-expanded="false" />
+          <kbd>/</kbd>
+          <div id="searchResults" class="search-results" role="listbox" aria-label="搜索结果" hidden></div>
+        </div>
+        <div class="top-actions">
+          <div class="clock-chip" title="当前时辰">
+            <span class="clock-dot" aria-hidden="true"></span>
+            <span id="clockTime">16:12</span>
+            <span id="clockShichen">申时</span>
+          </div>
+          <button id="btnTour" class="btn btn-tour" aria-label="开始自动导览">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>导览</span>
+          </button>
+          <button id="btnShare" class="icon-btn" aria-label="复制当前视角链接" title="复制视角链接 (C)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.1l2.2-2.2a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10.5a4.5 4.5 0 0 0-6.4-.1l-2.2 2.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
+          </button>
+          <button id="btnHideUi" class="icon-btn" aria-label="隐藏界面（快捷键 H）" title="隐藏界面 (H)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A10 10 0 0 1 12 6c5 0 9 4.5 9 6 0 .5-.6 1.7-1.8 3M6.2 7.6C4.4 9 3 11 3 12c0 1.5 4 6 9 6 1.2 0 2.3-.2 3.3-.6"/></svg>
+          </button>
+          <button id="btnFullscreen" class="icon-btn" aria-label="全屏显示" title="全屏">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <button id="btnShowUi" class="show-ui-btn" aria-label="显示界面" title="显示界面">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        <span>显示界面</span>
+      </button>
+
+      <aside id="panelExplore" class="panel panel-left" aria-label="名胜索引">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">名胜索引</p>
+            <h2>金陵胜迹</h2>
+          </div>
+          <div class="panel-head-right">
+            <span id="landmarkCount" class="count-pill">28 处</span>
+            <button class="panel-close" data-close-panel aria-label="收起面板">✕</button>
+          </div>
+        </div>
+        <div class="chips" id="categoryChips" role="tablist" aria-label="按类别筛选">
+          <button class="chip active" role="tab" aria-selected="true" data-cat="全部">全部</button>
+          <button class="chip" role="tab" aria-selected="false" data-cat="古迹">古迹</button>
+          <button class="chip" role="tab" aria-selected="false" data-cat="山水">山水</button>
+          <button class="chip" role="tab" aria-selected="false" data-cat="现代">现代</button>
+          <button class="chip" role="tab" aria-selected="false" data-cat="文博">文博</button>
+        </div>
+        <div id="landmarkList" class="landmark-list" role="list"></div>
+        <div class="panel-foot"><span class="foot-mark">◎</span> 点击条目或场景中的标记，即可飞往该处</div>
+      </aside>
+
+      <aside id="detailPanel" class="panel panel-left detail-panel" aria-label="地标详情" hidden>
+        <div class="detail-top">
+          <button id="detailBack" class="btn-text" aria-label="返回名胜索引"><span aria-hidden="true">←</span> 返回索引</button>
+          <span id="detailIndex" class="detail-index">01 / 21</span>
+          <button class="panel-close" data-close-panel aria-label="收起面板">✕</button>
+        </div>
+        <div class="detail-scroll">
+          <div class="detail-hero">
+            <span id="detailCategory" class="tag tag-cat">古迹</span>
+            <span id="detailEra" class="detail-era"></span>
+          </div>
+          <h2 id="detailName"></h2>
+          <p id="detailEn" class="detail-en"></p>
+          <div id="detailTags" class="tag-row"></div>
+          <p id="detailSummary" class="detail-summary"></p>
+          <div id="detailDescription" class="detail-desc"></div>
+          <div class="rule"><span>舆图志</span></div>
+          <div id="detailFacts" class="facts"></div>
+        </div>
+        <div class="detail-actions">
+          <button id="btnFly" class="btn btn-primary btn-block"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.5 3L13.5 21 21 3Z"/></svg>飞往此处</button>
+          <div class="detail-nav">
+            <button id="btnPrev" class="icon-btn" aria-label="上一个景点" title="上一个">↑</button>
+            <button id="btnNext" class="icon-btn" aria-label="下一个景点" title="下一个">↓</button>
+          </div>
+        </div>
+      </aside>
+
+      <aside id="panelControls" class="panel panel-right" aria-label="天时与图层">
+        <div class="panel-head compact">
+          <div>
+            <p class="eyebrow">舆图调控</p>
+            <h2>天时 · 图层</h2>
+          </div>
+          <div class="panel-head-right">
+            <button class="panel-close" data-close-panel aria-label="收起面板">✕</button>
+          </div>
+        </div>
+        <div class="controls-scroll">
+          <section class="control-section">
+            <div class="section-head"><h3>天时</h3><span id="timeDesc" class="section-note">申时 · 晴昼</span></div>
+            <input id="timeSlider" class="time-slider" type="range" min="0" max="24" step="0.05" value="16.2" aria-label="调整一天中的时间" />
+            <div class="time-marks" aria-hidden="true"><span>子夜</span><span>日出</span><span>正午</span><span>日落</span><span>子夜</span></div>
+            <div class="time-presets" role="group" aria-label="时段预设">
+              <button class="preset" data-hour="6.4" aria-label="清晨"><span class="preset-sky dawn"></span><small>晨</small></button>
+              <button class="preset" data-hour="12.6" aria-label="正午"><span class="preset-sky noon"></span><small>午</small></button>
+              <button class="preset" data-hour="18.4" aria-label="黄昏"><span class="preset-sky dusk"></span><small>暮</small></button>
+              <button class="preset" data-hour="20.6" aria-label="夜晚"><span class="preset-sky night"></span><small>夜</small></button>
+            </div>
+            <label class="switch-row" for="autoTime"><span>自动流转</span><input id="autoTime" type="checkbox" /><span class="switch" aria-hidden="true"></span></label>
+            <label class="switch-row" for="rainToggle"><span>烟雨</span><input id="rainToggle" type="checkbox" /><span class="switch" aria-hidden="true"></span></label>
+          </section>
+          <section class="control-section">
+            <div class="section-head"><h3>图层</h3><button id="btnAllLayers" class="btn-text small">全部开启</button></div>
+            <div class="layers" id="layerToggles">
+              <label class="switch-row" for="layer-landmarks"><span><i class="layer-dot dot-red"></i>地标</span><input id="layer-landmarks" type="checkbox" checked /><span class="switch" aria-hidden="true"></span></label>
+              <label class="switch-row" for="layer-buildings"><span><i class="layer-dot dot-stone"></i>建筑</span><input id="layer-buildings" type="checkbox" checked /><span class="switch" aria-hidden="true"></span></label>
+              <label class="switch-row" for="layer-roads"><span><i class="layer-dot dot-ink"></i>路网</span><input id="layer-roads" type="checkbox" checked /><span class="switch" aria-hidden="true"></span></label>
+              <label class="switch-row" for="layer-water"><span><i class="layer-dot dot-lake"></i>水系</span><input id="layer-water" type="checkbox" checked /><span class="switch" aria-hidden="true"></span></label>
+              <label class="switch-row" for="layer-nature"><span><i class="layer-dot dot-green"></i>绿地</span><input id="layer-nature" type="checkbox" checked /><span class="switch" aria-hidden="true"></span></label>
+              <label class="switch-row" for="layer-wall"><span><i class="layer-dot dot-gold"></i>城墙</span><input id="layer-wall" type="checkbox" checked /><span class="switch" aria-hidden="true"></span></label>
+              <label class="switch-row" for="layer-labels"><span><i class="layer-dot dot-teal"></i>标注</span><input id="layer-labels" type="checkbox" checked /><span class="switch" aria-hidden="true"></span></label>
+            </div>
+          </section>
+          <section class="control-section">
+            <div class="section-head"><h3>画质</h3></div>
+            <div class="segmented" id="qualitySeg" role="group" aria-label="画质选择">
+              <button data-quality="high">极致</button>
+              <button data-quality="balanced" class="active">均衡</button>
+              <button data-quality="low">流畅</button>
+            </div>
+            <p class="hint" id="qualityHint">均衡：1.25× 像素比 · 柔和阴影</p>
+          </section>
+          <div class="data-credit">
+            <span>底图数据 © OpenStreetMap 贡献者</span>
+            <span>地形 DEM · 三维模型程序化生成</span>
+          </div>
+        </div>
+      </aside>
+
+      <div id="minimapWrap" class="minimap-wrap">
+        <canvas id="minimap" width="440" height="440" aria-label="南京小地图，点击可飞往该处"></canvas>
+        <div class="minimap-ring" aria-hidden="true"></div>
+        <div class="compass" aria-hidden="true"><span class="compass-n">N</span><svg id="compassNeedle" viewBox="0 0 40 58"><path d="M20 2 L28 30 L20 25 L12 30 Z" fill="#9f2f22"/><path d="M20 56 L12 30 L20 35 L28 30 Z" fill="#f1e8d6" opacity=".65"/></svg></div>
+        <div class="minimap-scale"><span id="scaleText">5 km</span><i id="scaleLine"></i></div>
+        <button id="minimapHome" class="minimap-home" title="回到全景" aria-label="回到全景">全景</button>
+      </div>
+
+      <div id="hintBar" class="hint-bar">
+        <span><kbd>左键拖拽</kbd> 旋转</span>
+        <span><kbd>右键拖拽</kbd> 平移</span>
+        <span><kbd>滚轮</kbd> 缩放</span>
+        <span><kbd>点击标记</kbd> 查看</span>
+      </div>
+
+      <section id="tourHud" class="tour-hud" aria-label="自动导览" hidden>
+        <div class="tour-top">
+          <div class="tour-brand"><span class="tour-seal">游</span><div><p>金陵一日游</p><small>NANJING IN A DAY · GUIDED TOUR</small></div></div>
+          <button id="tourExit" class="tour-exit" aria-label="退出导览">退出导览 <span aria-hidden="true">✕</span></button>
+        </div>
+        <div class="tour-main">
+          <div class="tour-count"><span id="tourIndex">01</span><small>/ <span id="tourTotal">28</span></small></div>
+          <div class="tour-text"><h3 id="tourName">玄武湖</h3><p id="tourCaption"></p></div>
+        </div>
+        <div class="tour-bar"><div id="tourProgress"></div></div>
+        <div class="tour-controls">
+          <button id="tourPrev" class="tour-ctl" aria-label="上一站"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+          <button id="tourPause" class="tour-ctl primary" aria-label="暂停导览"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+          <button id="tourNext" class="tour-ctl" aria-label="下一站"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          <span id="tourState" class="tour-state">自动播放中</span>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <nav id="mobileNav" class="mobile-nav" aria-label="移动端导航">
+        <button data-mobile="explore" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>探索</span></button>
+        <button data-mobile="controls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg><span>天时</span></button>
+        <button data-mobile="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>导览</span></button>
+        <button data-mobile="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A10 10 0 0 1 12 6c5 0 9 4.5 9 6 0 .5-.6 1.7-1.8 3M6.2 7.6C4.4 9 3 11 3 12c0 1.5 4 6 9 6 1.2 0 2.3-.2 3.3-.6"/></svg><span>界面</span></button>
+      </nav>
+
+      <div id="loading" class="loading" role="alertdialog" aria-label="正在载入南京三维舆图" aria-busy="true">
+        <div class="loading-frame">
+          <div class="loading-seal" aria-hidden="true"><span>金</span><span>陵</span></div>
+          <p class="loading-kicker">NANJING · JINLING</p>
+          <h1>南京 · 三维城市舆图</h1>
+          <p class="loading-sub">六朝古都 · 山水城林 · 一图阅尽</p>
+          <div class="loading-bar"><div id="loadingProgress"></div></div>
+          <div class="loading-status" id="loadingStatus">正在铺展金陵舆图…</div>
+          <p class="loading-tip">数据源自 OpenStreetMap 与开放高程 DEM · 地标模型程序化营造</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

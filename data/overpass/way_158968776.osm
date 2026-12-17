@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (654090 spike-06.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="936855329" visible="true" version="2" changeset="15585039" timestamp="2013-04-02T18:15:23Z" user="sinopitt" uid="253683" lat="32.1053686" lon="118.7493857"/>
+ <node id="936855339" visible="true" version="4" changeset="112862157" timestamp="2021-10-23T04:32:01Z" user="ichirinsan" uid="11453111" lat="32.1031216" lon="118.7501899"/>
+ <node id="936855348" visible="true" version="2" changeset="10910956" timestamp="2012-03-08T16:43:20Z" user="katpatuka" uid="17497" lat="32.1101929" lon="118.7476618"/>
+ <node id="1666058821" visible="true" version="2" changeset="15585039" timestamp="2013-04-02T18:15:23Z" user="sinopitt" uid="253683" lat="32.1072225" lon="118.7487318"/>
+ <node id="1666058826" visible="true" version="1" changeset="10910956" timestamp="2012-03-08T16:41:01Z" user="katpatuka" uid="17497" lat="32.1106232" lon="118.7474368"/>
+ <node id="1666058828" visible="true" version="1" changeset="10910956" timestamp="2012-03-08T16:41:01Z" user="katpatuka" uid="17497" lat="32.1109695" lon="118.7472088"/>
+ <node id="1666058830" visible="true" version="2" changeset="35719919" timestamp="2015-12-03T06:11:52Z" user="babribeiro" uid="3414196" lat="32.1110987" lon="118.7471299"/>
+ <node id="1741502223" visible="true" version="3" changeset="112862157" timestamp="2021-10-23T04:32:01Z" user="ichirinsan" uid="11453111" lat="32.1033074" lon="118.7501254"/>
+ <way id="158968776" visible="true" version="11" changeset="189867722" timestamp="2026-10-02T09:28:38Z" user="神諭者" uid="6591408">
+  <nd ref="936855339"/>
+  <nd ref="1741502223"/>
+  <nd ref="936855329"/>
+  <nd ref="1666058821"/>
+  <nd ref="936855348"/>
+  <nd ref="1666058826"/>
+  <nd ref="1666058828"/>
+  <nd ref="1666058830"/>
+  <tag k="bridge" v="yes"/>
+  <tag k="foot" v="yes"/>
+  <tag k="highway" v="trunk"/>
+  <tag k="lanes" v="2"/>
+  <tag k="layer" v="2"/>
+  <tag k="motorroad" v="yes"/>
+  <tag k="name" v="南京长江大桥"/>
+  <tag k="name:en" v="Nanjing Yangtze River Bridge"/>
+  <tag k="oneway" v="yes"/>
+ </way>
+</osm>
