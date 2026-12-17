@@ -27,6 +27,14 @@
 | **烟雨中的行人** | **移动端与视角链接** |
 | ![烟雨](docs/screenshots/11-rain-umbrellas.png) | ![移动端](docs/screenshots/12-mobile-share.png) |
 
+### 生成方式声明
+
+本项目全程由 **dsh + deepseek-v4.1-flash max /goal** 生成，唯一提示词：
+
+> 做一个南京市的3d场景，尽量还原南京市的建筑布局和道路布局，特别是标志性建筑和场地。
+
+从数据抓取与预处理、Three.js 场景代码、界面到验收记录，均由模型自主完成，未手工逐行编写代码。
+
 ## 二、快速开始
 
 ```bash
